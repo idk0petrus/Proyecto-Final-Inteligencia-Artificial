@@ -6,9 +6,9 @@
 
 ## De qué trata
 
-El proyecto compara modelos que reciben una imagen de una obra y predicen dos etiquetas en tareas independientes: su pintor y su técnica. Se usan redes convolucionales, transferencia de aprendizaje y un conjunto obtenido de la API pública del Art Institute of Chicago. La predicción es experimental; no confirma autorías ni reemplaza la catalogación de especialistas.
+El proyecto incluye dos paradigmas de aprendizaje: supervisado, para clasificar pintor/técnica con etiquetas mediante CNN y MobileNetV2; y no supervisado, para agrupar vectores visuales con K-Means sin usar etiquetas durante el ajuste. Los datos proceden de la API pública del Art Institute of Chicago. Las predicciones son experimentales; no confirman autorías ni reemplazan la catalogación de especialistas.
 
-No añadí una APK ni una web. Las orientaciones de la asignatura priorizan un experimento reproducible, la comparación de algoritmos y el informe; una aplicación no es necesaria para cumplir el objetivo. Para fortalecer la entrega conviene dedicar el tiempo a los datos, los splits, las métricas y el análisis de errores.
+Además del experimento reproducible, el proyecto incluye Atelier IA, una aplicación web local para explorar los datos y probar los dos checkpoints MobileNetV2 entrenados. La app es un apoyo de demostración: sus predicciones no autentican obras ni sustituyen el análisis de especialistas.
 
 ## Contenido del proyecto
 
@@ -19,29 +19,33 @@ No añadí una APK ni una web. Las orientaciones de la asignatura priorizan un e
 | `02_entrenar_pintor.py` | Ejecuta el clasificador de pintores. |
 | `03_entrenar_tecnica.py` | Ejecuta el clasificador de técnica. |
 | `04_galeria_y_evaluacion.py` | Verifica predicciones, calcula métricas y genera galerías revisables. |
+| `05_aprendizaje_no_supervisado.py` | Agrupa embeddings visuales con K-Means sin usar etiquetas para ajustar. |
 | `proyecto_colab.ipynb` | Guía de ejecución en Google Colab. |
-| `interfaz/index.html` | Interfaz gráfica local Atelier IA: datos, métricas, metodología y vista previa de imagen. |
-| `iniciar_interfaz.bat` | Atajo opcional para iniciar la interfaz en Windows. |
-| `informe_final.docx` | Informe completo editable con resultados, alcance, interfaz y preguntas de defensa. |
-| `informe_final.md` | Versión de texto del informe. |
-| `manual_uso_proyecto.pdf` | Guía paso a paso para VS Code, interfaz, datos y experimentos. |
+| `interfaz/index.html` | Interfaz gráfica Atelier IA: datos, métricas, metodología y laboratorio de predicción. |
+| `web_app.py` | Servidor local que carga los modelos `.keras` y predice pintor o técnica. |
+| `iniciar_interfaz.bat` | Atajo opcional para iniciar la aplicación en Windows. |
+| `docs/informe_final.docx` | Informe técnico editable con algoritmos, dos paradigmas de aprendizaje, datos, resultados y limitaciones. |
+| `docs/presentacion_proyecto_arte_ia.pptx` | Presentación visual de 13 diapositivas para exponer el proyecto. |
+| `docs/manual_uso_proyecto.pdf` | Guía paso a paso para VS Code, interfaz, datos y experimentos. |
+| `docs/informe_base.md` | Plantilla ampliada para documentar experimentos adicionales. |
+| `GITHUB_PUBLICAR.md` | Pasos para publicar este proyecto en el repositorio indicado desde VS Code. |
+| `docs/informe_final.md` | Versión de texto del informe. |
 | `PRUEBAS_REALIZADAS.md` | Ambiente, comandos y verificaciones ejecutadas. |
-| `informe_base.md` | Plantilla ampliada con apartados para experimentos opcionales. |
 | `requirements.txt` | Dependencias de Python. |
 
 ## Abrirlo en VS Code
 
 1. Descarga y descomprime `proyecto_arte_ia_corregido.zip`.
 2. En VS Code selecciona **Archivo → Abrir carpeta…** y abre `proyecto_arte_ia_corregido`.
-3. Para usar Colab, sube `proyecto_colab.ipynb` desde **Archivo → Subir cuaderno**. No hace falta ejecutar TensorFlow en Windows.
-4. En Colab selecciona **Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU**.
-5. Ejecuta las celdas en orden. Cuando el cuaderno lo pida, selecciona el ZIP completo `proyecto_arte_ia_corregido.zip`; se extraerá en Google Drive junto con los datos de muestra.
+3. Para iniciar la interfaz en tu computadora, abre **Terminal → Nuevo terminal**, instala `python -m pip install -r requirements.txt` y ejecuta `python web_app.py`. Después abre `http://localhost:8000`.
+4. Para usar Colab, sube `proyecto_colab.ipynb` desde **Archivo → Subir cuaderno** y selecciona una GPU si está disponible.
+5. Ejecuta las celdas en orden. Cuando el cuaderno lo pida, selecciona el ZIP completo del proyecto; se extraerá en Google Drive junto con los datos.
 
 ## Datos y criterio de clases
 
 La fuente principal es la API del Art Institute of Chicago. El código filtra registros de dominio público, imágenes sin identificador y atribuciones dudosas. Las técnicas se extraen de `medium_display` mediante reglas de texto. Si aparecen dos o más técnicas objetivo, la obra se marca mixta y se excluye de la clasificación de técnica.
 
-El ZIP incluye una copia de trabajo de 472 imágenes y su `metadata.csv`: 151 etiquetas de pintor y 468 de técnica. En pintor aparecían 16 etiquetas y seis tenían menos de seis obras. La corrección selecciona por defecto los diez pintores más frecuentes que sí alcanzan el mínimo de seis, antes de repartir los datos. Así se evita que las clases pequeñas hagan fallar la estratificación. Las carpetas de datos están excluidas de Git por `.gitignore` para no subir cientos de imágenes al repositorio; permanecen dentro del ZIP descargado y pueden regenerarse con el script.
+El ZIP incluye una copia de trabajo de 472 imágenes y su `metadata.csv`: 151 etiquetas de pintor y 468 de técnica. En pintor aparecían 16 etiquetas y seis tenían menos de seis obras. La corrección selecciona por defecto los diez pintores más frecuentes que sí alcanzan el mínimo de seis, antes de repartir los datos. Así se evita que las clases pequeñas hagan fallar la estratificación. El `.gitignore` conserva fuera del repositorio solo caches y checkpoints intermedios redundantes; el snapshot de metadata, imágenes, resultados esenciales y modelos finales se mantiene para facilitar la reproducción.
 
 En esa versión de datos había cuatro técnicas utilizables: óleo (340), acuarela (71), temple (31) y pastel (26). No había suficientes obras acrílicas. Por tanto, no reportes que el clasificador evaluó cinco técnicas: informa la ausencia de acrílico como limitación o amplía/revisa la recolección antes de entrenar. Los recuentos cambian al descargar una nueva versión; revisa siempre `datos/resumen_datos.json`. El snapshot sirve para reproducir el flujo y comparar prototipos, pero el test de pintor queda pequeño; para conclusiones sólidas conviene ampliar la descarga antes de la corrida final.
 
@@ -91,9 +95,19 @@ python 03_entrenar_tecnica.py --modelo mobilenetv2 --split-por-artista --nombre 
 
 La prueba se evalúa al final de cada entrenamiento. No se debe usar repetidamente para escoger hiperparámetros; para eso está validación. Se guarda la misma partición por tarea y se verifica que no haya grupos compartidos entre train, validación y test.
 
+### Ejecutar el aprendizaje no supervisado
+
+Desde la raíz del proyecto y con las dependencias instaladas:
+
+```bash
+python 05_aprendizaje_no_supervisado.py
+```
+
+El script usa MobileNetV2 como extractor congelado de rasgos y K-Means para formar grupos sin consultar la etiqueta de técnica durante el ajuste. El número de grupos se elige con silhouette (k=2–8). Para la corrida incluida, se obtuvo k=3 y silhouette=0.0516. ARI y NMI se calcularon después como auditoría, no como accuracy. Los resultados y el estimador `joblib` quedan en `salidas/no_supervisado_tecnica/`.
+
 ## Métricas y galerías
 
-Cada corrida produce `metricas.json` con valores de validación y prueba, `predicciones_test.csv`, matriz de confusión CSV/PNG, reporte por clase, curvas de aprendizaje, configuración, clases y modelo. La evaluación incluye top-1, top-3, macro-F1, exactitud balanceada y baseline mayoritario. El ZIP incluye los resultados y galerías reales de E1/E3 ejecutados en CPU; el directorio no contiene modelos entrenados finales. No describas esas pruebas como hechas en GPU.
+Cada corrida produce `metricas.json` con valores de validación y prueba, `predicciones_test.csv`, matriz de confusión CSV/PNG, reporte por clase, curvas de aprendizaje, configuración, clases y modelo. La evaluación incluye top-1, top-3, macro-F1, exactitud balanceada y baseline mayoritario. El ZIP incluye resultados y galerías reales de E1/E3 en CPU, checkpoints MobileNetV2 para la interfaz y el modelo K-Means serializado. Los checkpoints de app también se entrenaron en CPU; no describas estas pruebas como hechas en GPU.
 
 Para producir galerías de la corrida principal:
 

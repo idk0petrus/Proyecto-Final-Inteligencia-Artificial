@@ -1,0 +1,14 @@
+,precision,recall,f1-score,support
+Camille Pissarro,0.0,0.0,0.0,2.0
+Claude Monet,0.5,0.75,0.6,4.0
+Hilaire Germain Edgar Degas,0.0,0.0,0.0,1.0
+James McNeill Whistler,0.0,0.0,0.0,2.0
+Marsden Hartley,0.0,0.0,0.0,1.0
+Paul Cezanne,0.5,0.5,0.5,2.0
+Paul Gauguin,0.4,1.0,0.5714285714285714,2.0
+Pierre-Auguste Renoir,0.5,0.6666666666666666,0.5714285714285714,3.0
+Piet Mondrian,0.0,0.0,0.0,1.0
+Édouard Manet,0.5,0.3333333333333333,0.4,3.0
+accuracy,0.42857142857142855,0.42857142857142855,0.42857142857142855,0.42857142857142855
+macro avg,0.24,0.325,0.2642857142857143,21.0
+weighted avg,0.3238095238095238,0.42857142857142855,0.3551020408163265,21.0

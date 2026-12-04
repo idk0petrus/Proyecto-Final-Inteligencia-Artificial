@@ -1,0 +1,10 @@
+{
+  "tarea": "pintor",
+  "n_prueba": 21,
+  "n_clases": 10,
+  "top1": 0.42857142857142855,
+  "top3": 0.8095238095238095,
+  "macro_f1": 0.2642857142857143,
+  "exactitud_balanceada": 0.325,
+  "baseline_clase_mayoritaria": 0.19047619047619047
+}

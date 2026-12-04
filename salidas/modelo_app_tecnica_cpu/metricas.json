@@ -1,0 +1,17 @@
+{
+  "validacion": {
+    "accuracy": 0.8153846263885498,
+    "loss": 0.6087110042572021,
+    "top3": 0.9538461565971375
+  },
+  "prueba": {
+    "tarea": "tecnica",
+    "n_prueba": 78,
+    "n_clases": 4,
+    "top1": 0.8974358974358975,
+    "top3": 1.0,
+    "macro_f1": 0.6579945799457995,
+    "exactitud_balanceada": 0.6318181818181818,
+    "baseline_clase_mayoritaria": 0.7435897435897436
+  }
+}

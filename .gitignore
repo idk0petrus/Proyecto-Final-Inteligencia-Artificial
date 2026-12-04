@@ -1,3 +1,4 @@
+# Entorno y archivos temporales de desarrollo
 __pycache__/
 *.py[cod]
 .venv/
@@ -7,14 +8,19 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
+*.log
 
-datos/imagenes/
+# Cache reanudable de descargas; se conserva el snapshot curado del dataset
+# (datos/metadata.csv e imágenes JPG) para que la entrega sea reproducible.
 datos/cache_artic.jsonl
 datos/cache_artic_pagina.txt
-datos/metadata.csv
-datos/resumen_datos.json
 
-datos/imagenes_*/
-salidas/
-*.keras
-resultados_arte_ia.zip
+# Checkpoints intermedios: mantenemos solo el modelo final de cada tarea.
+salidas/modelo_app_pintor_cpu/mejor_cabeza.keras
+salidas/modelo_app_pintor_cpu/mejor_ft.keras
+salidas/modelo_app_tecnica_cpu/mejor_cabeza.keras
+salidas/modelo_app_tecnica_cpu/mejor_ft.keras
+salidas/humo_*/
+
+# Paquetes de exportación generados localmente
+*.zip

@@ -1,0 +1,17 @@
+{
+  "validacion": {
+    "accuracy": 0.10000000149011612,
+    "loss": 2.2831876277923584,
+    "top3": 0.25
+  },
+  "prueba": {
+    "tarea": "pintor",
+    "n_prueba": 21,
+    "n_clases": 10,
+    "top1": 0.09523809523809523,
+    "top3": 0.2857142857142857,
+    "macro_f1": 0.05111111111111111,
+    "exactitud_balanceada": 0.075,
+    "baseline_clase_mayoritaria": 0.19047619047619047
+  }
+}

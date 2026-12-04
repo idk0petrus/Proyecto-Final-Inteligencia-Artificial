@@ -1,0 +1,56 @@
+{
+  "registros_descargados": 20000,
+  "dominio_publico_con_imagen": 8326,
+  "no_pictoricas_o_grabados": 7662,
+  "pictoricas": 664,
+  "mixtas": 17,
+  "tecnicas_conteo_inicial": {
+    "oleo": 436,
+    "acuarela": 129,
+    "temple": 45,
+    "pastel": 37
+  },
+  "tecnicas_descartadas_por_minimo": [],
+  "fuente": "artic",
+  "fecha_descarga": "2026-12-01",
+  "n_imagenes": 472,
+  "n_pintor": 151,
+  "n_tecnica": 468,
+  "artistas": {
+    "Claude Monet": 33,
+    "Paul Gauguin": 18,
+    "Pierre-Auguste Renoir": 14,
+    "James McNeill Whistler": 11,
+    "Paul Cezanne": 10,
+    "Camille Pissarro": 10,
+    "Édouard Manet": 9,
+    "Marsden Hartley": 8,
+    "Hilaire Germain Edgar Degas": 6,
+    "Piet Mondrian": 6,
+    "Mary Cassatt": 5,
+    "Berthe Morisot": 5,
+    "Peter Paul Rubens": 4,
+    "Italian": 4,
+    "Henri de Toulouse-Lautrec": 4,
+    "John Singer Sargent": 4
+  },
+  "tecnicas": {
+    "oleo": 340,
+    "acuarela": 71,
+    "temple": 31,
+    "pastel": 26
+  },
+  "parametros": {
+    "fuente": "artic",
+    "dir_datos": "datos",
+    "max_paginas": 200,
+    "pausa": 0.2,
+    "min_obras_artista": 6,
+    "max_artistas": 25,
+    "max_por_artista": 200,
+    "min_por_tecnica": 15,
+    "max_por_tecnica": 1500,
+    "lado_max": 512,
+    "hf_dataset": "Artificio/WikiArt_Full"
+  }
+}

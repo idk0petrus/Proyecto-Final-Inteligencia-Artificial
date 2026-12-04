@@ -5,16 +5,17 @@ Interfaz web responsive para explorar el proyecto de clasificación de pintores 
 ## Abrir desde VS Code
 
 1. Abre en VS Code la carpeta raíz `proyecto_arte_ia_corregido`.
-2. Menú **Terminal → Nuevo terminal**.
-3. Ejecuta desde la carpeta raíz:
+2. Crea/activa el entorno virtual e instala las dependencias: `python -m pip install -r requirements.txt`.
+3. En VS Code elige **Terminal → Nuevo terminal** y ejecuta desde la raíz:
 
    ```powershell
-   python -m http.server 8000 --directory interfaz
+   python web_app.py
    ```
 
-   Si Windows no reconoce `python`, prueba `py -m http.server 8000 --directory interfaz`.
-4. En el navegador abre `http://localhost:8000`.
-5. Para detener el servidor, vuelve a la terminal y pulsa `Ctrl+C`.
+   Si Windows no reconoce `python`, prueba `py web_app.py`.
+4. Espera el mensaje de modelos cargados y abre `http://localhost:8000` en el navegador.
+5. En Laboratorio visual selecciona una imagen, elige Pintor o Técnica y pulsa **Analizar imagen**.
+6. Para detener el servidor, vuelve a la terminal y pulsa `Ctrl+C`.
 
 ## Qué incluye
 
@@ -22,10 +23,12 @@ Interfaz web responsive para explorar el proyecto de clasificación de pintores 
 - Dataset y distribución de clases.
 - Comparación interactiva entre E1 y E3, separada por tarea.
 - Laboratorio de vista previa local de imágenes.
-- Metodología, alcance real del proyecto y preguntas para defensa.
+- Metodología, alcance y límites de uso.
 
-## Importante: inferencia no activada
+## Modelos y alcance
 
-Esta versión no distribuye los checkpoints `.keras` entrenados. Por eso el laboratorio puede previsualizar una imagen, pero no puede clasificar una imagen nueva. El botón está deshabilitado de forma intencional y la interfaz lo indica claramente. Las cifras E1/E3 que aparecen son las métricas reales de los ensayos existentes, no predicciones de una imagen cargada.
+Se incluyen los checkpoints `.keras` de MobileNetV2 para pintor y técnica en `salidas/modelo_app_*_cpu/`. El servidor local `web_app.py` los carga, procesa la imagen con el mismo tamaño y recorte del entrenamiento, y devuelve las tres clases con mayor probabilidad. Las imágenes se envían solo al servidor local de la aplicación.
 
-La interfaz no necesita instalar paquetes Python ni TensorFlow para ejecutarse; basta Python con su servidor HTTP estándar.
+Las métricas del panel son evaluaciones en el conjunto de prueba, no garantías para cualquier imagen. El conjunto es pequeño y desbalanceado, especialmente en pastel. Una predicción no verifica autenticidad, procedencia ni técnica material; úsala como demostración académica.
+
+TensorFlow y las dependencias indicadas en `requirements.txt` deben estar instalados para activar la inferencia.

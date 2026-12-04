@@ -1,0 +1,10 @@
+{
+  "tarea": "tecnica",
+  "n_prueba": 78,
+  "n_clases": 4,
+  "top1": 0.08974358974358974,
+  "top3": 0.9358974358974359,
+  "macro_f1": 0.12564102564102564,
+  "exactitud_balanceada": 0.3181818181818182,
+  "baseline_clase_mayoritaria": 0.7435897435897436
+}
