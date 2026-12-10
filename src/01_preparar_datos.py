@@ -360,7 +360,7 @@ def main():
                               indent=2, ensure_ascii=False))
     log.info("¡Listo! Los datos quedaron en %s/ (metadata.csv + carpeta imagenes/).", dir_datos)
     log.info("Guarda resumen_datos.json: te sirve para completar la dataset card.")
-    log.info("Siguiente paso: python 02_entrenar_pintor.py --modelo mobilenetv2 --nombre E3_pintor")
+    log.info("Siguiente paso: python src/02_entrenar_pintor.py --modelo mobilenetv2 --nombre E3_pintor")
     log.info("Si vuelves a generar metadata.csv, borra salidas/splits_*.csv para rehacer los splits.")
 
 

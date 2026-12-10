@@ -1,9 +1,10 @@
-# Dependencias del proyecto «Pintor y técnica de obras de arte con IA»
-# pip install -r requirements.txt
-tensorflow>=2.12
-scikit-learn
-pandas
-matplotlib
-pillow
-requests
-datasets
+# Dependencias del proyecto (Windows/VS Code y Google Colab)
+tensorflow>=2.20,<2.23
+scikit-learn==1.6.1  # versión usada para generar los modelos .joblib incluidos
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.7
+pillow>=10.0
+requests>=2.31
+datasets>=2.18
+joblib>=1.3

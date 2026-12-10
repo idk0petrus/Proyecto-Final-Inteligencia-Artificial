@@ -12,7 +12,7 @@ Selección (para no elegir solo casos que favorezcan la narrativa):
   * errores: mitad los de MAYOR confianza, mitad aleatorios.
 `comentario_auto` es solo una pista heurística; la explicación de la causa es trabajo del estudiante.
 
-Uso:  python 04_galeria_y_evaluacion.py --run salidas/E3_pintor --n-aciertos 6 --n-errores 10
+Uso:  python src/04_galeria_y_evaluacion.py --run salidas/E3_pintor --n-aciertos 6 --n-errores 10
 """
 import argparse
 import json

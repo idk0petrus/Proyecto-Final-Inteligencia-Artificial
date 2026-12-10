@@ -628,4 +628,4 @@ def entrenar_tarea(tarea: str, args: argparse.Namespace) -> None:
     log.info("Resultados:\n%s", json.dumps(resumen, indent=2, ensure_ascii=False))
     log.info("¡Listo! Todo quedó guardado en: %s", dir_run)
     log.info("Siguiente paso: arma la galería de aciertos y errores con\n"
-             "  python 04_galeria_y_evaluacion.py --run %s", dir_run)
+             "  python src/04_galeria_y_evaluacion.py --run %s", dir_run)

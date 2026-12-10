@@ -1,0 +1,108 @@
+{
+  "paradigma": "aprendizaje supervisado",
+  "X": "embedding visual de 1280 rasgos de MobileNetV2 preentrenada en ImageNet y congelada",
+  "y": {
+    "pintor": "artista",
+    "tecnica": "tecnica"
+  },
+  "algoritmos": [
+    "DecisionTree",
+    "RandomForest",
+    "ExtraTrees",
+    "HistGradientBoosting"
+  ],
+  "fuente_embeddings": "extraidos",
+  "seleccion": "no se ajustan hiperparámetros con test; se reporta validación y prueba",
+  "semilla": 42,
+  "resultados": [
+    {
+      "tarea": "pintor",
+      "algoritmo": "DecisionTree",
+      "validacion_macro_f1": 0.08888888888888888,
+      "test_baseline_mayoritario_accuracy": 0.19047619047619047,
+      "test_n": 21,
+      "test_accuracy_top1": 0.23809523809523808,
+      "test_macro_f1": 0.19857142857142857,
+      "test_balanced_accuracy": 0.2583333333333333,
+      "test_accuracy_top3": 0.5238095238095238
+    },
+    {
+      "tarea": "pintor",
+      "algoritmo": "RandomForest",
+      "validacion_macro_f1": 0.14714285714285716,
+      "test_baseline_mayoritario_accuracy": 0.19047619047619047,
+      "test_n": 21,
+      "test_accuracy_top1": 0.3333333333333333,
+      "test_macro_f1": 0.24666666666666665,
+      "test_balanced_accuracy": 0.2833333333333333,
+      "test_accuracy_top3": 0.7619047619047619
+    },
+    {
+      "tarea": "pintor",
+      "algoritmo": "ExtraTrees",
+      "validacion_macro_f1": 0.23611111111111108,
+      "test_baseline_mayoritario_accuracy": 0.19047619047619047,
+      "test_n": 21,
+      "test_accuracy_top1": 0.38095238095238093,
+      "test_macro_f1": 0.25111111111111106,
+      "test_balanced_accuracy": 0.33333333333333337,
+      "test_accuracy_top3": 0.7619047619047619
+    },
+    {
+      "tarea": "pintor",
+      "algoritmo": "HistGradientBoosting",
+      "validacion_macro_f1": 0.27380952380952384,
+      "test_baseline_mayoritario_accuracy": 0.19047619047619047,
+      "test_n": 21,
+      "test_accuracy_top1": 0.23809523809523808,
+      "test_macro_f1": 0.11111111111111112,
+      "test_balanced_accuracy": 0.15,
+      "test_accuracy_top3": 0.5714285714285714
+    },
+    {
+      "tarea": "tecnica",
+      "algoritmo": "DecisionTree",
+      "validacion_macro_f1": 0.4658211326750653,
+      "test_baseline_mayoritario_accuracy": 0.7435897435897436,
+      "test_n": 78,
+      "test_accuracy_top1": 0.6666666666666666,
+      "test_macro_f1": 0.297008547008547,
+      "test_balanced_accuracy": 0.31622257053291536,
+      "test_accuracy_top3": 0.9102564102564102
+    },
+    {
+      "tarea": "tecnica",
+      "algoritmo": "RandomForest",
+      "validacion_macro_f1": 0.3883647798742138,
+      "test_baseline_mayoritario_accuracy": 0.7435897435897436,
+      "test_n": 78,
+      "test_accuracy_top1": 0.8333333333333334,
+      "test_macro_f1": 0.4107730263157895,
+      "test_balanced_accuracy": 0.40909090909090906,
+      "test_accuracy_top3": 0.9871794871794872
+    },
+    {
+      "tarea": "tecnica",
+      "algoritmo": "ExtraTrees",
+      "validacion_macro_f1": 0.43184389140271495,
+      "test_baseline_mayoritario_accuracy": 0.7435897435897436,
+      "test_n": 78,
+      "test_accuracy_top1": 0.8461538461538461,
+      "test_macro_f1": 0.4958903163420362,
+      "test_balanced_accuracy": 0.45909090909090905,
+      "test_accuracy_top3": 0.9871794871794872
+    },
+    {
+      "tarea": "tecnica",
+      "algoritmo": "HistGradientBoosting",
+      "validacion_macro_f1": 0.6771342014830892,
+      "test_baseline_mayoritario_accuracy": 0.7435897435897436,
+      "test_n": 78,
+      "test_accuracy_top1": 0.8461538461538461,
+      "test_macro_f1": 0.5609756097560976,
+      "test_balanced_accuracy": 0.5231974921630094,
+      "test_accuracy_top3": 0.9871794871794872
+    }
+  ],
+  "nota": "Las métricas describen esta muestra; no validan generalización ni autenticidad de obras."
+}

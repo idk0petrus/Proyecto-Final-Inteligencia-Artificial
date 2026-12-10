@@ -1,3 +1,3 @@
-Atelier IA — entrega actualizada para GitHub
-Release: 2026-12-04-v2
-Incluye: web_app.py, 05_aprendizaje_no_supervisado.py, docs/, checkpoints MobileNetV2 finales, datos, resultados y aplicación local.
+Atelier IA · versión organizada, supervisada y reproducible
+Release: v4-supervisado-organizado
+Incluye: un paradigma de aprendizaje supervisado, modelos de visión y árboles, interfaz local, dataset, resultados y documentación metodológica.

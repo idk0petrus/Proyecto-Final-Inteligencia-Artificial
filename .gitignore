@@ -24,3 +24,6 @@ salidas/humo_*/
 
 # Paquetes de exportación generados localmente
 *.zip
+
+# Caché derivada; se reconstruye con 06_comparar_arboles.py
+salidas/cache_embeddings_mobilenetv2.npz

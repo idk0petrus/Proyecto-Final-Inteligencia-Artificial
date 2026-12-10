@@ -1,149 +1,110 @@
-# Clasificación de pintores y técnicas pictóricas
+# Arte, pintores y aprendizaje automático
 
 **Autor:** Pedro Antonio Palacios González  
-**Asignatura:** Inteligencia Artificial · Universidad de Pinar del Río  
-**Ejecución prevista:** Google Colab con GPU  
+**Carrera:** Ingeniería Informática · Universidad de Pinar del Río
 
-## De qué trata
+En este proyecto estudio si un sistema de visión por computador puede ofrecer una primera sugerencia sobre el pintor o la técnica de una obra. Trabajo con pinturas reales del Art Institute of Chicago y comparo varios clasificadores sin presentar sus resultados como una atribución confirmada.
 
-El proyecto incluye dos paradigmas de aprendizaje: supervisado, para clasificar pintor/técnica con etiquetas mediante CNN y MobileNetV2; y no supervisado, para agrupar vectores visuales con K-Means sin usar etiquetas durante el ajuste. Los datos proceden de la API pública del Art Institute of Chicago. Las predicciones son experimentales; no confirman autorías ni reemplazan la catalogación de especialistas.
+## Método elegido
 
-Además del experimento reproducible, el proyecto incluye Atelier IA, una aplicación web local para explorar los datos y probar los dos checkpoints MobileNetV2 entrenados. La app es un apoyo de demostración: sus predicciones no autentican obras ni sustituyen el análisis de especialistas.
+Uso un único método de aprendizaje: **aprendizaje supervisado**. La colección contiene etiquetas conocidas, así que el modelo puede aprender la relación entre una imagen y su pintor o técnica. Son dos tareas separadas: una predice pintor y la otra técnica.
 
-## Contenido del proyecto
+Revisé las orientaciones del curso de Malayibiri. La guía permite plantear el proyecto mediante búsqueda **o** aprendizaje de máquina y pide comparar al menos dos algoritmos; no exige implementar dos paradigmas distintos. Por eso mantengo un solo método y comparo más de dos algoritmos supervisados. [Orientaciones del proyecto](https://malayibiri.github.io/curso-ia-upr/04-proyecto/orientacion.html).
 
-| Archivo | Función |
-|---|---|
-| `01_preparar_datos.py` | Consulta la API, etiqueta técnicas, descarga imágenes y crea la metadata. |
-| `common.py` | Funciones comunes de carga, splits, modelos, entrenamiento y evaluación. |
-| `02_entrenar_pintor.py` | Ejecuta el clasificador de pintores. |
-| `03_entrenar_tecnica.py` | Ejecuta el clasificador de técnica. |
-| `04_galeria_y_evaluacion.py` | Verifica predicciones, calcula métricas y genera galerías revisables. |
-| `05_aprendizaje_no_supervisado.py` | Agrupa embeddings visuales con K-Means sin usar etiquetas para ajustar. |
-| `proyecto_colab.ipynb` | Guía de ejecución en Google Colab. |
-| `interfaz/index.html` | Interfaz gráfica Atelier IA: datos, métricas, metodología y laboratorio de predicción. |
-| `web_app.py` | Servidor local que carga los modelos `.keras` y predice pintor o técnica. |
-| `iniciar_interfaz.bat` | Atajo opcional para iniciar la aplicación en Windows. |
-| `docs/informe_final.docx` | Informe técnico editable con algoritmos, dos paradigmas de aprendizaje, datos, resultados y limitaciones. |
-| `docs/presentacion_proyecto_arte_ia.pptx` | Presentación visual de 13 diapositivas para exponer el proyecto. |
-| `docs/manual_uso_proyecto.pdf` | Guía paso a paso para VS Code, interfaz, datos y experimentos. |
-| `docs/informe_base.md` | Plantilla ampliada para documentar experimentos adicionales. |
-| `GITHUB_PUBLICAR.md` | Pasos para publicar este proyecto en el repositorio indicado desde VS Code. |
-| `docs/informe_final.md` | Versión de texto del informe. |
-| `PRUEBAS_REALIZADAS.md` | Ambiente, comandos y verificaciones ejecutadas. |
-| `requirements.txt` | Dependencias de Python. |
+Para los modelos de árboles, **X** es un vector de 1.280 características visuales por imagen, extraído con MobileNetV2 preentrenada en ImageNet y congelada. **y** es la etiqueta de pintor o la de técnica, según la tarea. Uso estas características visuales en vez de convertir los nombres, fechas u otros metadatos en atajos para la predicción.
 
-## Abrirlo en VS Code
+### Algoritmos que comparo
 
-1. Descarga y descomprime `proyecto_arte_ia_corregido.zip`.
-2. En VS Code selecciona **Archivo → Abrir carpeta…** y abre `proyecto_arte_ia_corregido`.
-3. Para iniciar la interfaz en tu computadora, abre **Terminal → Nuevo terminal**, instala `python -m pip install -r requirements.txt` y ejecuta `python web_app.py`. Después abre `http://localhost:8000`.
-4. Para usar Colab, sube `proyecto_colab.ipynb` desde **Archivo → Subir cuaderno** y selecciona una GPU si está disponible.
-5. Ejecuta las celdas en orden. Cuando el cuaderno lo pida, selecciona el ZIP completo del proyecto; se extraerá en Google Drive junto con los datos.
+- **Decision Tree:** un árbol individual. Sirve como referencia sencilla e interpretable.
+- **Random Forest:** combina muchos árboles entrenados con muestras y subconjuntos de características distintos; suele reducir la variabilidad de un árbol aislado.
+- **Extra Trees:** también combina árboles, con divisiones más aleatorias; resulta útil para probar otra estrategia de ensamble.
+- **HistGradientBoosting:** añade árboles de forma secuencial, intentando corregir errores previos.
+- **CNN y MobileNetV2:** mantengo además los experimentos supervisados de visión profunda. La CNN aprende filtros desde cero; MobileNetV2 reutiliza características preentrenadas y se ajusta para la tarea. La interfaz conserva los checkpoints de MobileNetV2.
 
-## Datos y criterio de clases
+En la corrida de árboles incluida, Extra Trees obtuvo el mayor macro-F1 observado para pintor y HistGradientBoosting para técnica. Eso describe esta partición de prueba, no demuestra que sean los mejores para cualquier colección. La interfaz mantiene los checkpoints supervisados de MobileNetV2 como una vía de inferencia independiente de la comparación de árboles; sus cifras se reportan aparte y también son experimentales.
 
-La fuente principal es la API del Art Institute of Chicago. El código filtra registros de dominio público, imágenes sin identificador y atribuciones dudosas. Las técnicas se extraen de `medium_display` mediante reglas de texto. Si aparecen dos o más técnicas objetivo, la obra se marca mixta y se excluye de la clasificación de técnica.
+## Qué datos utilizo
 
-El ZIP incluye una copia de trabajo de 472 imágenes y su `metadata.csv`: 151 etiquetas de pintor y 468 de técnica. En pintor aparecían 16 etiquetas y seis tenían menos de seis obras. La corrección selecciona por defecto los diez pintores más frecuentes que sí alcanzan el mínimo de seis, antes de repartir los datos. Así se evita que las clases pequeñas hagan fallar la estratificación. El `.gitignore` conserva fuera del repositorio solo caches y checkpoints intermedios redundantes; el snapshot de metadata, imágenes, resultados esenciales y modelos finales se mantiene para facilitar la reproducción.
+La copia de trabajo contiene **472 imágenes JPG** y su metadata. Hay 125 obras en las diez clases de pintor seleccionadas y 468 registros con una de cuatro etiquetas de técnica: óleo (340), acuarela (71), temple (31) y pastel (26). La distribución es desigual, especialmente en técnica. Las etiquetas proceden de la información del museo; no son un peritaje nuevo de cada pintura.
 
-En esa versión de datos había cuatro técnicas utilizables: óleo (340), acuarela (71), temple (31) y pastel (26). No había suficientes obras acrílicas. Por tanto, no reportes que el clasificador evaluó cinco técnicas: informa la ausencia de acrílico como limitación o amplía/revisa la recolección antes de entrenar. Los recuentos cambian al descargar una nueva versión; revisa siempre `datos/resumen_datos.json`. El snapshot sirve para reproducir el flujo y comparar prototipos, pero el test de pintor queda pequeño; para conclusiones sólidas conviene ampliar la descarga antes de la corrida final.
+Los datos son reales, no sintéticos. Las particiones separan las obras entre entrenamiento, validación y prueba. El conjunto de prueba se reserva para evaluar los modelos y no se usa para ajustar sus parámetros.
 
-Las imágenes mantienen su proporción con `resize_with_pad`; no se estiran hasta hacerlas cuadradas. El split normal agrupa por obra. El experimento E7 de técnica excluye filas sin artista identificable y verifica que cada técnica tenga suficientes artistas para separar grupos.
+## Organización
 
-## Prueba pequeña en Colab
-
-El cuaderno tiene una prueba de conectividad (tres páginas) y después el flujo de recolección. La prueba pequeña no reemplaza la descarga completa ni los experimentos finales.
-
-Comandos equivalentes desde una terminal en la carpeta del proyecto:
-
-```bash
-python -m pip install -r requirements.txt
-python 01_preparar_datos.py --fuente artic --max-paginas 3 --contacto TU_CORREO
-python 02_entrenar_pintor.py --muestra 400 --epocas-cabeza 1 --epocas-ft 1 --nombre humo_pintor
-python 03_entrenar_tecnica.py --muestra 400 --epocas-cabeza 1 --epocas-ft 1 --nombre humo_tecnica
+```text
+proyecto_arte_ia_corregido/
+├── README.md
+├── requirements.txt
+├── web_app.py                 # entrada para abrir la aplicación
+├── iniciar_interfaz.bat       # acceso rápido en Windows
+├── src/                       # código fuente y experimentos
+│   ├── common.py
+│   ├── 01_preparar_datos.py
+│   ├── 02_entrenar_pintor.py
+│   ├── 03_entrenar_tecnica.py
+│   ├── 04_galeria_y_evaluacion.py
+│   └── 06_comparar_arboles.py
+├── datos/                     # imágenes y metadata
+├── modelos/                   # pesos base incluidos
+├── salidas/                   # checkpoints, métricas y resultados
+├── interfaz/                  # galería web local
+├── notebooks/                 # cuaderno para Google Colab
+├── tests/                     # pruebas del experimento
+└── docs/                      # informe y registro de pruebas
 ```
 
-Para la descarga moderada usada en la guía de Colab (200 páginas):
+## Ejecutar la comparación de árboles
 
-```bash
-python 01_preparar_datos.py --fuente artic --max-paginas 200 --contacto TU_CORREO
+Desde la carpeta raíz, con las dependencias instaladas:
+
+```powershell
+python src/06_comparar_arboles.py --tarea ambas
 ```
 
-`--muestra` vuelve a crear los splits para esa muestra. El código no utiliza sus métricas como resultado final. Si no aparece acrílico, aumenta el número de páginas y comprueba de nuevo los recuentos antes de decidir si la clase puede evaluarse.
+También se puede ejecutar una tarea por separado:
 
-## Experimentos
-
-Ejecuta cada línea como una corrida independiente. Las carpetas de resultados deben tener nombres distintos.
-
-```bash
-python 02_entrenar_pintor.py --modelo baseline --nombre E1_pintor
-python 02_entrenar_pintor.py --modelo mobilenetv2 --solo-congelado --nombre E2_pintor
-python 02_entrenar_pintor.py --modelo mobilenetv2 --nombre E3_pintor
-python 02_entrenar_pintor.py --modelo mobilenetv2 --sin-augment --nombre E4_pintor
-python 02_entrenar_pintor.py --modelo efficientnetb0 --nombre E5_pintor
-python 02_entrenar_pintor.py --modelo mobilenetv2 --gris --nombre E6_pintor
-
-python 03_entrenar_tecnica.py --modelo baseline --nombre E1_tecnica
-python 03_entrenar_tecnica.py --modelo mobilenetv2 --solo-congelado --nombre E2_tecnica
-python 03_entrenar_tecnica.py --modelo mobilenetv2 --nombre E3_tecnica
-python 03_entrenar_tecnica.py --modelo mobilenetv2 --sin-augment --nombre E4_tecnica
-python 03_entrenar_tecnica.py --modelo efficientnetb0 --nombre E5_tecnica
-python 03_entrenar_tecnica.py --modelo mobilenetv2 --gris --nombre E6_tecnica
-python 03_entrenar_tecnica.py --modelo mobilenetv2 --split-por-artista --nombre E7_tecnica
+```powershell
+python src/06_comparar_arboles.py --tarea pintor
+python src/06_comparar_arboles.py --tarea tecnica
 ```
 
-La prueba se evalúa al final de cada entrenamiento. No se debe usar repetidamente para escoger hiperparámetros; para eso está validación. Se guarda la misma partición por tarea y se verifica que no haya grupos compartidos entre train, validación y test.
+MobileNetV2 ya tiene sus pesos base incluidos en `modelos/`. La primera ejecución calcula los vectores visuales y los guarda temporalmente en `salidas/`; las siguientes pueden reutilizarlos. Los resultados comparativos —métricas, matrices de confusión, predicciones y modelos— se guardan en `salidas/comparacion_arboles/`.
 
-### Ejecutar el aprendizaje no supervisado
+Para probar la interfaz local, ejecuta:
 
-Desde la raíz del proyecto y con las dependencias instaladas:
-
-```bash
-python 05_aprendizaje_no_supervisado.py
+```powershell
+python web_app.py
 ```
 
-El script usa MobileNetV2 como extractor congelado de rasgos y K-Means para formar grupos sin consultar la etiqueta de técnica durante el ajuste. El número de grupos se elige con silhouette (k=2–8). Para la corrida incluida, se obtuvo k=3 y silhouette=0.0516. ARI y NMI se calcularon después como auditoría, no como accuracy. Los resultados y el estimador `joblib` quedan en `salidas/no_supervisado_tecnica/`.
+Después abre `http://localhost:8000`. La aplicación carga los modelos de MobileNetV2 incluidos y permite probar una imagen localmente.
 
-## Métricas y galerías
+## Resultados de los cuatro modelos de árboles
 
-Cada corrida produce `metricas.json` con valores de validación y prueba, `predicciones_test.csv`, matriz de confusión CSV/PNG, reporte por clase, curvas de aprendizaje, configuración, clases y modelo. La evaluación incluye top-1, top-3, macro-F1, exactitud balanceada y baseline mayoritario. El ZIP incluye resultados y galerías reales de E1/E3 en CPU, checkpoints MobileNetV2 para la interfaz y el modelo K-Means serializado. Los checkpoints de app también se entrenaron en CPU; no describas estas pruebas como hechas en GPU.
+Los valores son de la partición de prueba incluida. Uso macro-F1 y exactitud balanceada junto con accuracy para no ocultar el efecto del desbalance.
 
-Para producir galerías de la corrida principal:
+| Tarea | Algoritmo | N de prueba | Baseline mayoritario | Accuracy | Macro-F1 | Exactitud balanceada | Top-3 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Pintor | Decision Tree | 21 | 0.190 | 0.238 | 0.199 | 0.258 | 0.524 |
+| Pintor | Random Forest | 21 | 0.190 | 0.333 | 0.247 | 0.283 | 0.762 |
+| Pintor | Extra Trees | 21 | 0.190 | 0.381 | 0.251 | 0.333 | 0.762 |
+| Pintor | HistGradientBoosting | 21 | 0.190 | 0.238 | 0.111 | 0.150 | 0.571 |
+| Técnica | Decision Tree | 78 | 0.744 | 0.667 | 0.297 | 0.316 | 0.910 |
+| Técnica | Random Forest | 78 | 0.744 | 0.833 | 0.411 | 0.409 | 0.987 |
+| Técnica | Extra Trees | 78 | 0.744 | 0.846 | 0.496 | 0.459 | 0.987 |
+| Técnica | HistGradientBoosting | 78 | 0.744 | 0.846 | 0.561 | 0.523 | 0.987 |
 
-```bash
-python 04_galeria_y_evaluacion.py --run salidas/E3_pintor --n-aciertos 6 --n-errores 10
-python 04_galeria_y_evaluacion.py --run salidas/E3_tecnica --n-aciertos 6 --n-errores 10
-```
+El test de pintor tiene 21 obras y el de técnica, 78. Por eso pequeñas variaciones pueden cambiar las puntuaciones. El macro-F1 bajo en varias corridas refleja que el buen accuracy global no garantiza el mismo rendimiento en cada clase. Las tablas completas y los resultados por obra están en `salidas/comparacion_arboles/`.
 
-Revisa `galeria.csv` y completa `causa_fallo` y `comentario_manual` con observaciones tuyas; el texto automático es solo una pista. Asegúrate de que las imágenes sigan disponibles bajo `datos/` para poder abrirlas.
+## Qué método recomiendo para esta problemática
 
-## Opciones de entrenamiento
+Para sugerir pintor o técnica a partir de una imagen, mantengo la **clasificación supervisada de imágenes** como método principal: las etiquetas de la colección permiten entrenar y medir las dos tareas de forma directa. MobileNetV2 con transferencia de aprendizaje es la opción que uso en la interfaz porque aprovecha características visuales preentrenadas y sus checkpoints ya están integrados en la aplicación. Los cuatro modelos de árboles amplían la comparación sobre los mismos tipos de rasgos visuales y muestran que no todos los algoritmos responden igual.
 
-- `--modelo`: `baseline`, `mobilenetv2` o `efficientnetb0`.
-- `--top-artistas 10`: número de clases de pintor, entre las que tienen al menos seis ejemplos.
-- `--muestra N`: corrida rápida muestreada por clase.
-- `--lote N`: tamaño de lote; prueba 16 si Colab se queda sin memoria.
-- `--solo-congelado`: entrena solo la cabeza nueva.
-- `--sin-augment`: desactiva los aumentos.
-- `--gris`: convierte a gris y replica los canales.
-- `--split-por-artista`: solo para técnica; excluye autoría desconocida.
-- `--rehacer-splits`: genera de nuevo los splits si cambió la metadata.
-- `--epocas-baseline`, `--epocas-cabeza`, `--epocas-ft`: épocas máximas por fase.
+En las corridas registradas, los checkpoints de la aplicación obtuvieron top-1 de 0.429 para pintor y 0.897 para técnica; sus macro-F1 fueron 0.264 y 0.658, respectivamente. Son resultados de esta colección y estas particiones. Dentro de la comparación de árboles, Extra Trees tuvo el mayor macro-F1 observado para pintor y HistGradientBoosting para técnica. No llamo a ninguno “óptimo” para cualquier museo: el test es pequeño y hace falta validar con más obras independientes.
 
-El código comprueba que los splits guardados correspondan al conjunto y a las clases que se están usando. Aun así, si cambias la fuente o los parámetros de datos, usa `--rehacer-splits` o elimina los `splits_*.csv` previos.
+## Pruebas y documentos
 
-## Informe
+- Informe editable: `docs/informe_final.docx` y `docs/informe_final.md`.
+- Notebook: `notebooks/proyecto_colab.ipynb`.
+- Pruebas del código: `python -m unittest discover -s tests -v`.
 
-Completa `informe_base.md` después de ejecutar las corridas. No inventes resultados: registra la versión de datos, número de imágenes por clase, GPU, versiones de software y métricas reales. Incluye la matriz de confusión de técnica y comenta errores concretos de las galerías.
-
-## Fuentes
-
-- Orientaciones del proyecto: https://malayibiri.github.io/curso-ia-upr/04-proyecto/orientacion.html
-- Problema del banco: https://malayibiri.github.io/curso-ia-upr/03-problemas/agente-obras-arte.html
-- Documentación de la API: https://api.artic.edu/docs/
-- Russell, S. y Norvig, P. *Artificial Intelligence: A Modern Approach*, 4.ª edición, Pearson, 2021.
-
-## Limitaciones
-
-La clasificación automática del medio depende de la calidad de las descripciones del museo. Las clases son desiguales y la colección no representa todo el arte ni todas las épocas. Una métrica alta no demuestra que el sistema haya aprendido rasgos artísticos generales; puede apoyarse en época, soporte, artista u otros indicios. El modelo sirve como experimento académico, no para autenticación o valoración de obras.
+La aplicación y los clasificadores son prototipos académicos. No autentican obras, no verifican procedencia y no sustituyen el criterio de especialistas.
