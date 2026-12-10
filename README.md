@@ -9,8 +9,6 @@ En este proyecto estudio si un sistema de visión por computador puede ofrecer u
 
 Uso un único método de aprendizaje: **aprendizaje supervisado**. La colección contiene etiquetas conocidas, así que el modelo puede aprender la relación entre una imagen y su pintor o técnica. Son dos tareas separadas: una predice pintor y la otra técnica.
 
-Revisé las orientaciones del curso de Malayibiri. La guía permite plantear el proyecto mediante búsqueda **o** aprendizaje de máquina y pide comparar al menos dos algoritmos; no exige implementar dos paradigmas distintos. Por eso mantengo un solo método y comparo más de dos algoritmos supervisados. [Orientaciones del proyecto](https://malayibiri.github.io/curso-ia-upr/04-proyecto/orientacion.html).
-
 Para los modelos de árboles, **X** es un vector de 1.280 características visuales por imagen, extraído con MobileNetV2 preentrenada en ImageNet y congelada. **y** es la etiqueta de pintor o la de técnica, según la tarea. Uso estas características visuales en vez de convertir los nombres, fechas u otros metadatos en atajos para la predicción.
 
 ### Algoritmos que comparo
